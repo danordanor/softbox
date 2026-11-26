@@ -62,7 +62,7 @@ mkdir -p "$HOME_DIR" "$APPS_DIR" "$AGENTS"
 if [ -f "$HOME_DIR/client-chain.crt" ] && [ -f "$HOME_DIR/client.key" ]; then
   say "Client certificate already present"
 else
-  APP="$(find_elgato)"
+  APP="$(find_elgato || true)"   # nothing found is fine: we fetch it below
   if [ -z "$APP" ]; then
     # Not installed: borrow Elgato's own app just long enough to mint the certificate, then throw it away.
     say "Elgato Control Center not found, fetching it from Elgato for a moment"
